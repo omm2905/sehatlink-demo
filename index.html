@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SehatLink — AI-Driven Healthcare Continuity Platform</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 1: LANDING
+  ═══════════════════════════════════════ -->
+  <div id="screen-landing" class="screen active">
+    <div class="landing-bg">
+      <div class="landing-grid"></div>
+    </div>
+    <header class="landing-header">
+      <div class="logo-mark">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="8" fill="#1a6fc4"/>
+          <path d="M16 7v18M7 16h18" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <span>SehatLink</span>
+      </div>
+      <span class="header-tag">v2.4 — Beta</span>
+    </header>
+
+    <main class="landing-main">
+      <div class="landing-badge">AI-Powered · Secure · Continuous</div>
+      <h1 class="landing-title">Sehat<span>Link</span></h1>
+      <p class="landing-sub">AI-Driven Healthcare Continuity Platform</p>
+      <p class="landing-desc">Seamlessly connecting patients and providers through intelligent health record management, real-time risk scoring, and AI-assisted clinical insights.</p>
+
+      <div class="landing-actions">
+        <button class="btn-primary" onclick="goTo('screen-doctor-id')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a5 5 0 1 1 0 10A5 5 0 0 1 12 2zm0 12c-5.33 0-8 2.67-8 4v2h16v-2c0-1.33-2.67-4-8-4z"/>
+            <path d="M19 8h2M20 7v2" stroke-linecap="round"/>
+          </svg>
+          Doctor Login
+        </button>
+        <button class="btn-secondary" onclick="goTo('screen-patient-login')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+          </svg>
+          Patient Login
+        </button>
+      </div>
+
+      <div class="landing-stats">
+        <div class="stat-item"><span class="stat-num">12,400+</span><span class="stat-label">Active Patients</span></div>
+        <div class="stat-div"></div>
+        <div class="stat-item"><span class="stat-num">340+</span><span class="stat-label">Doctors Enrolled</span></div>
+        <div class="stat-div"></div>
+        <div class="stat-item"><span class="stat-num">99.8%</span><span class="stat-label">Uptime</span></div>
+      </div>
+    </main>
+
+    <footer class="landing-footer">
+      <span>© 2025 SehatLink Health Systems Pvt. Ltd.</span>
+      <span>All records encrypted end-to-end</span>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 2: DOCTOR — ENTER PATIENT ID
+  ═══════════════════════════════════════ -->
+  <div id="screen-doctor-id" class="screen">
+    <div class="auth-wrap">
+      <div class="auth-sidebar doctor-sidebar">
+        <div class="sidebar-logo">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="#fff" fill-opacity=".2"/>
+            <path d="M16 7v18M7 16h18" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+          SehatLink
+        </div>
+        <h2>Doctor<br/>Access Portal</h2>
+        <p>Authorised medical personnel only. All access is logged and audited.</p>
+        <div class="sidebar-feature">
+          <div class="sf-icon">🔐</div><span>256-bit encrypted access</span>
+        </div>
+        <div class="sidebar-feature">
+          <div class="sf-icon">📋</div><span>Complete patient history</span>
+        </div>
+        <div class="sidebar-feature">
+          <div class="sf-icon">🤖</div><span>AI clinical summaries</span>
+        </div>
+      </div>
+      <div class="auth-form-panel">
+        <button class="back-btn" onclick="goTo('screen-landing')">← Back</button>
+        <div class="auth-form-inner">
+          <div class="form-header">
+            <div class="form-icon doctor-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a6fc4" stroke-width="2">
+                <path d="M12 2a5 5 0 1 1 0 10A5 5 0 0 1 12 2zm0 12c-5.33 0-8 2.67-8 4v2h16v-2c0-1.33-2.67-4-8-4z"/>
+              </svg>
+            </div>
+            <h3>Enter Patient Health ID</h3>
+            <p>Type the unique Health ID assigned to the patient</p>
+          </div>
+          <div class="form-group">
+            <label>Patient Health ID</label>
+            <input type="text" id="patient-id-input" placeholder="e.g. SHL-2024-00847" maxlength="20"/>
+            <span class="input-hint">Format: SHL-YYYY-XXXXX</span>
+          </div>
+          <div class="form-group">
+            <label>Your Doctor ID</label>
+            <input type="text" placeholder="e.g. DR-MH-0091" maxlength="15"/>
+          </div>
+          <button class="btn-form" onclick="goToOTP()">Continue to OTP Verification →</button>
+          <p class="form-note">An OTP will be sent to the patient's registered mobile number for consent verification.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 3: OTP VERIFICATION
+  ═══════════════════════════════════════ -->
+  <div id="screen-otp" class="screen">
+    <div class="auth-wrap">
+      <div class="auth-sidebar otp-sidebar">
+        <div class="sidebar-logo">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="#fff" fill-opacity=".2"/>
+            <path d="M16 7v18M7 16h18" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+          SehatLink
+        </div>
+        <h2>Patient<br/>Consent OTP</h2>
+        <p>We take patient privacy seriously. The patient must approve record access in real time.</p>
+        <div class="sidebar-feature"><div class="sf-icon">📱</div><span>OTP sent to patient's phone</span></div>
+        <div class="sidebar-feature"><div class="sf-icon">⏱</div><span>Valid for 5 minutes only</span></div>
+        <div class="sidebar-feature"><div class="sf-icon">🛡</div><span>HIPAA-compliant consent</span></div>
+      </div>
+      <div class="auth-form-panel">
+        <button class="back-btn" onclick="goTo('screen-doctor-id')">← Back</button>
+        <div class="auth-form-inner">
+          <div class="form-header">
+            <div class="form-icon otp-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a6fc4" stroke-width="2">
+                <rect x="5" y="2" width="14" height="20" rx="2"/>
+                <circle cx="12" cy="17" r="1" fill="#1a6fc4"/>
+                <path d="M9 6h6"/>
+              </svg>
+            </div>
+            <h3>OTP Verification</h3>
+            <p id="otp-subtext">A 6-digit OTP has been sent to the patient's registered mobile number ending in <strong>••••7823</strong></p>
+          </div>
+
+          <div class="otp-status-banner">
+            <span class="otp-dot"></span> OTP dispatched — waiting for patient to share
+          </div>
+
+          <div class="otp-boxes">
+            <input class="otp-box" type="text" maxlength="1" oninput="otpNext(this,0)"/>
+            <input class="otp-box" type="text" maxlength="1" oninput="otpNext(this,1)"/>
+            <input class="otp-box" type="text" maxlength="1" oninput="otpNext(this,2)"/>
+            <input class="otp-box" type="text" maxlength="1" oninput="otpNext(this,3)"/>
+            <input class="otp-box" type="text" maxlength="1" oninput="otpNext(this,4)"/>
+            <input class="otp-box" type="text" maxlength="1" oninput="otpNext(this,5)"/>
+          </div>
+          <p class="otp-hint">Enter any 6 digits to simulate OTP</p>
+
+          <div class="otp-timer" id="otp-timer">Time remaining: <span id="timer-count">04:59</span></div>
+
+          <button class="btn-form" onclick="verifyOTP()">Verify & Access Records →</button>
+          <button class="btn-ghost" onclick="resendOTP()">Resend OTP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 4: PATIENT LOGIN
+  ═══════════════════════════════════════ -->
+  <div id="screen-patient-login" class="screen">
+    <div class="auth-wrap">
+      <div class="auth-sidebar patient-sidebar">
+        <div class="sidebar-logo">
+          <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="8" fill="#fff" fill-opacity=".2"/>
+            <path d="M16 7v18M7 16h18" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+          </svg>
+          SehatLink
+        </div>
+        <h2>Patient<br/>Health Portal</h2>
+        <p>Access your health records, continuity scores, and doctor messages anytime.</p>
+        <div class="sidebar-feature"><div class="sf-icon">📊</div><span>Live health continuity score</span></div>
+        <div class="sidebar-feature"><div class="sf-icon">💊</div><span>Medication reminders</span></div>
+        <div class="sidebar-feature"><div class="sf-icon">💬</div><span>Doctor notes & messages</span></div>
+      </div>
+      <div class="auth-form-panel">
+        <button class="back-btn" onclick="goTo('screen-landing')">← Back</button>
+        <div class="auth-form-inner">
+          <div class="form-header">
+            <div class="form-icon patient-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1a6fc4" stroke-width="2">
+                <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+              </svg>
+            </div>
+            <h3>Patient Login</h3>
+            <p>Enter your Health ID and registered mobile number</p>
+          </div>
+          <div class="form-group">
+            <label>Health ID</label>
+            <input type="text" placeholder="SHL-2024-00847" />
+          </div>
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="text" placeholder="+91 98765 43210" />
+          </div>
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" />
+          </div>
+          <button class="btn-form" onclick="patientLogin()">Login to My Health Records →</button>
+          <p class="form-note">By logging in you agree to our privacy policy and consent to data processing under DPDP Act 2023.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCREEN 5: DASHBOARD
+  ═══════════════════════════════════════ -->
+  <div id="screen-dashboard" class="screen">
+    <!-- Top Nav -->
+    <nav class="dash-nav">
+      <div class="dash-logo">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+          <rect width="32" height="32" rx="7" fill="#1a6fc4"/>
+          <path d="M16 7v18M7 16h18" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        SehatLink
+      </div>
+      <div class="dash-nav-links">
+        <a class="nav-link active">Overview</a>
+        <a class="nav-link">Reports</a>
+        <a class="nav-link">Prescriptions</a>
+        <a class="nav-link">Appointments</a>
+      </div>
+      <div class="dash-nav-right">
+        <div class="nav-user" id="nav-user-label">Dr. Sharma</div>
+        <button class="nav-logout" onclick="logout()">Logout</button>
+      </div>
+    </nav>
+
+    <!-- Dashboard Body -->
+    <div class="dash-body">
+
+      <!-- Row 1: Patient Info + Continuity Score + Alerts -->
+      <div class="dash-row row-top">
+
+        <!-- Patient Info Card -->
+        <div class="card card-patient">
+          <div class="card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a6fc4" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            Patient Information
+          </div>
+          <div class="patient-avatar">AR</div>
+          <div class="patient-name">Arun Ramesh</div>
+          <div class="patient-id-badge">SHL-2024-00847</div>
+          <div class="patient-meta-grid">
+            <div class="pm-item"><span class="pm-label">Age</span><span class="pm-val">47 yrs</span></div>
+            <div class="pm-item"><span class="pm-label">Gender</span><span class="pm-val">Male</span></div>
+            <div class="pm-item"><span class="pm-label">Blood Group</span><span class="pm-val">B+</span></div>
+            <div class="pm-item"><span class="pm-label">Last Visit</span><span class="pm-val">12 Apr 2025</span></div>
+            <div class="pm-item"><span class="pm-label">Weight</span><span class="pm-val">74 kg</span></div>
+            <div class="pm-item"><span class="pm-label">Height</span><span class="pm-val">5′ 9″</span></div>
+          </div>
+          <div class="condition-tags">
+            <span class="ctag">Hypertension</span>
+            <span class="ctag">Type 2 Diabetes</span>
+          </div>
+        </div>
+
+        <!-- Continuity Score -->
+        <div class="card card-score">
+          <div class="card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a6fc4" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Continuity Score
+          </div>
+          <div class="score-ring-wrap">
+            <svg class="score-ring" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#e8f0fb" stroke-width="12"/>
+              <circle cx="60" cy="60" r="50" fill="none" stroke="#1a6fc4" stroke-width="12"
+                stroke-dasharray="314" stroke-dashoffset="57"
+                stroke-linecap="round" transform="rotate(-90 60 60)" class="score-arc"/>
+            </svg>
+            <div class="score-inner">
+              <span class="score-num">82</span>
+              <span class="score-unit">/100</span>
+            </div>
+          </div>
+          <div class="score-label good">Good</div>
+          <div class="score-breakdown">
+            <div class="sb-row"><span>Medication Adherence</span><div class="sb-bar"><div class="sb-fill" style="width:88%"></div></div><span>88%</span></div>
+            <div class="sb-row"><span>Follow-up Compliance</span><div class="sb-bar"><div class="sb-fill" style="width:75%"></div></div><span>75%</span></div>
+            <div class="sb-row"><span>Vitals Stability</span><div class="sb-bar"><div class="sb-fill" style="width:82%"></div></div><span>82%</span></div>
+          </div>
+        </div>
+
+        <!-- Smart Alerts -->
+        <div class="card card-alerts">
+          <div class="card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e0a800" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            Smart Alerts
+          </div>
+          <div class="alert-list">
+            <div class="alert-item alert-warn">
+              <div class="alert-dot warn-dot"></div>
+              <div>
+                <div class="alert-title">BP Reading Elevated</div>
+                <div class="alert-desc">Last reading 148/92 mmHg — above target range</div>
+                <div class="alert-time">Today, 09:14 AM</div>
+              </div>
+            </div>
+            <div class="alert-item alert-info">
+              <div class="alert-dot info-dot"></div>
+              <div>
+                <div class="alert-title">Metformin Refill Due</div>
+                <div class="alert-desc">Estimated 4-day supply remaining</div>
+                <div class="alert-time">Alert generated today</div>
+              </div>
+            </div>
+            <div class="alert-item alert-ok">
+              <div class="alert-dot ok-dot"></div>
+              <div>
+                <div class="alert-title">HbA1c Within Range</div>
+                <div class="alert-desc">Latest result: 6.8% — controlled</div>
+                <div class="alert-time">Lab report: 10 Apr 2025</div>
+              </div>
+            </div>
+            <div class="alert-item alert-warn">
+              <div class="alert-dot warn-dot"></div>
+              <div>
+                <div class="alert-title">Missed Follow-up</div>
+                <div class="alert-desc">Cardiology appointment not attended (02 Apr)</div>
+                <div class="alert-time">2 weeks overdue</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: AI Summary + Chart + Doctor Notes -->
+      <div class="dash-row row-bottom">
+
+        <!-- AI Summary -->
+        <div class="card card-ai">
+          <div class="card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a6fc4" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            AI Medical Summary
+            <span class="ai-badge">AI Generated</span>
+          </div>
+          <div class="ai-summary-text">
+            <p>Patient <strong>Arun Ramesh</strong>, a 47-year-old male, presents with a <strong>7-year history of Type 2 Diabetes</strong> and <strong>4-year history of Hypertension</strong>. Current medications include Metformin 1000mg BD, Amlodipine 5mg OD, and Telmisartan 40mg OD.</p>
+            <p>The AI model flags a <strong>moderate cardiovascular risk</strong> based on BP trend analysis over the last 90 days. Systolic pressure has shown a gradual upward drift of ~6 mmHg since February. Blood glucose control remains adequate (HbA1c: 6.8%), but fasting glucose fluctuations suggest potential insulin resistance progression.</p>
+            <p>Recommended actions: <strong>Review antihypertensive regimen</strong>, reinforce lifestyle modification counselling, and schedule echocardiogram within 30 days.</p>
+          </div>
+          <div class="ai-confidence">
+            <span class="conf-label">Model Confidence</span>
+            <div class="conf-bar"><div class="conf-fill" style="width:87%"></div></div>
+            <span class="conf-pct">87%</span>
+          </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="card card-chart">
+          <div class="card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a6fc4" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            BP Trend (Last 8 Weeks)
+          </div>
+          <div class="chart-tabs">
+            <button class="ctab active" onclick="switchChart('bp',this)">Blood Pressure</button>
+            <button class="ctab" onclick="switchChart('sugar',this)">Blood Sugar</button>
+          </div>
+          <div class="chart-container">
+            <canvas id="healthChart"></canvas>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-dot systolic"></span> Systolic
+            <span class="legend-dot diastolic"></span> Diastolic
+          </div>
+        </div>
+
+        <!-- Doctor Notes -->
+        <div class="card card-notes">
+          <div class="card-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a6fc4" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Doctor Notes
+          </div>
+          <div class="prev-notes">
+            <div class="note-entry">
+              <div class="note-meta"><span class="note-dr">Dr. S. Iyer (Cardiology)</span><span class="note-date">12 Apr 2025</span></div>
+              <p class="note-text">BP higher than usual. Counselled on sodium restriction. Considering step-up therapy if readings remain elevated over next 2 weeks. Repeat ECG advised.</p>
+            </div>
+            <div class="note-entry">
+              <div class="note-meta"><span class="note-dr">Dr. M. Kulkarni (Endocrinology)</span><span class="note-date">28 Mar 2025</span></div>
+              <p class="note-text">HbA1c stable at 6.8%. Continue Metformin. Patient reports occasional dizziness — likely postural hypotension. Advised to monitor BP at home.</p>
+            </div>
+          </div>
+          <label class="notes-label">Add New Note</label>
+          <textarea class="notes-textarea" placeholder="Type clinical observations, instructions, or follow-up notes here..."></textarea>
+          <button class="btn-save-note">Save Note</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
